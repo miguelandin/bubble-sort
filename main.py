@@ -11,6 +11,10 @@ length = len(numbers) - 1
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGTH))
 clock = pygame.time.Clock()
+
+colores = [(int((i / HEIGTH)*255), 125, 125)
+           for i in range(HEIGTH)]
+
 running = True
 while running:
     for event in pygame.event.get():
@@ -28,7 +32,7 @@ while running:
 
     # draw list
     for num, i in enumerate(numbers):
-        pygame.draw.rect(screen, (255, 0, 0),
+        pygame.draw.rect(screen, colores[num],
                          pygame.Rect(i, HEIGTH-num, 1, num))
 
     length -= 1
@@ -41,6 +45,6 @@ while running:
 
     pygame.display.flip()
 
-    clock.tick(60)
+    clock.tick()
 
 pygame.quit()
